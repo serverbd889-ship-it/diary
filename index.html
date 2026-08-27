@@ -1,301 +1,210 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Internship / Industrial Training Diary</title>
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial Training Logbook</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f3f4f6;
-  color: #111827;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.app { max-width: 1000px; margin: 25px auto; padding: 0 14px 40px; }
-.toolbar {
-  background: #1f2937; color: #fff; padding: 14px 16px;
-  border-radius: 8px; display: flex; justify-content: space-between;
-  align-items: center; gap: 12px; margin-bottom: 15px;
-}
-.toolbar h2 { margin: 0; font-size: 18px; }
-.toolbar p { margin: 3px 0 0; font-size: 12px; opacity: .8; }
-.actions { display: flex; gap: 8px; }
-button {
-  border: 0; border-radius: 5px; padding: 9px 13px;
-  font-weight: 700; cursor: pointer;
-}
-.pdf-btn { background: #16a34a; color: #fff; }
-.print-btn { background: #fff; color: #111827; }
-.paper { background: #fff; padding: 30px; }
-.cover { text-align: center; margin-bottom: 25px; }
-.cover h1 { margin: 0 0 7px; font-size: 24px; }
-.cover h2 { margin: 0 0 18px; font-size: 16px; font-weight: 600; }
-.project { font-size: 15px; font-weight: 700; margin-bottom: 20px; }
-.student-info {
-  width: 100%; border-collapse: collapse; text-align: left;
-}
-.student-info td {
-  border: 1px solid #9ca3af; padding: 9px 11px; font-size: 13px;
-}
-.student-info td:first-child {
-  width: 30%; font-weight: 700; background: #f3f4f6;
-}
-.form-panel {
-  background: #f9fafb; border: 1px solid #d1d5db;
-  padding: 18px; border-radius: 7px; margin-bottom: 20px;
-}
-.form-panel h3 { margin: 0 0 13px; font-size: 16px; }
-.grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px;
-}
-label { font-size: 12px; font-weight: 700; }
-input {
-  width: 100%; margin-top: 4px; padding: 8px 9px;
-  border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;
-}
-.section-title {
-  text-align: center; border: 1px solid #374151;
-  background: #e5e7eb; padding: 9px; font-weight: 700;
-  margin: 20px 0 0; font-size: 15px;
-}
-.daily-table {
-  width: 100%; border-collapse: collapse; table-layout: fixed;
-}
-.daily-table th, .daily-table td {
-  border: 1px solid #9ca3af; padding: 8px 9px;
-  font-size: 12px; vertical-align: top;
-}
-.daily-table th { background: #f3f4f6; text-align: center; }
-.daily-table .day-col { width: 8%; text-align: center; font-weight: 700; }
-.daily-table .date-col { width: 17%; }
-.daily-table .topic-col { width: 45%; }
-.daily-table .work-col { width: 30%; }
-.work-space { min-height: 42px; }
-.signature {
-  margin-top: 40px; display: grid;
-  grid-template-columns: 1fr 1fr; gap: 80px;
-}
-.signature div {
-  border-top: 1px solid #374151; padding-top: 6px;
-  text-align: center; font-size: 12px;
-}
-.footer { text-align: center; color: #6b7280; font-size: 10px; margin-top: 20px; }
+*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:Arial,sans-serif;color:#111;font-size:13px}
+.top{position:sticky;top:0;z-index:5;background:#222;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+button{padding:8px 14px;border:0;border-radius:4px;margin-left:6px;font-weight:bold;cursor:pointer}.pdf{background:#16803c;color:#fff}
+.editor{max-width:900px;margin:15px auto;background:#f8f8f8;padding:15px;border:1px solid #bbb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}input{width:100%;padding:7px;border:1px solid #aaa;margin-top:3px}
+.book{width:210mm;margin:15px auto;background:#fff}.page{width:210mm;min-height:297mm;padding:18mm 16mm;page-break-after:always;break-after:page;position:relative;background:#fff}
+.page:last-child{page-break-after:auto}.cover{display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font-size:24px;text-align:center;margin:8px 0 18px}h2{font-size:17px;border-bottom:1px solid #555;padding-bottom:5px;margin-top:8px}
+h3{font-size:14px}p{line-height:1.7;text-align:justify}table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid #777;padding:7px;vertical-align:top;line-height:1.35}th{background:#eee}
+.info td:first-child{width:32%;font-weight:bold;background:#eee}.center{text-align:center}
+.daily{font-size:9.5px}.daily th:nth-child(1){width:6%}.daily th:nth-child(2){width:14%}.daily th:nth-child(3){width:28%}.daily th:nth-child(4){width:26%}.daily th:nth-child(5){width:26%}
+.daily tr{page-break-inside:avoid;break-inside:avoid}.sig td{height:65px;vertical-align:bottom;text-align:center}
+.footer{position:absolute;bottom:8mm;left:16mm;right:16mm;text-align:center;font-size:9px;color:#666}
+@media print{body{background:#fff}.top,.editor{display:none}.book{margin:0;width:210mm}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.book,.page{width:100%}.page{min-height:auto;padding:25px 15px 50px}}
+</style></head><body>
 
-@media (max-width: 650px) {
-  .paper { padding: 15px; }
-  .grid { grid-template-columns: 1fr; }
-  .toolbar { align-items: flex-start; flex-direction: column; }
-  .daily-table th, .daily-table td { font-size: 10px; padding: 6px; }
-  .daily-table .work-col { width: 25%; }
-}
-@media print {
-  body { background: #fff; }
-  .app { max-width: none; margin: 0; padding: 0; }
-  .toolbar, .form-panel { display: none !important; }
-  .paper { padding: 15px; box-shadow: none; }
-  .daily-table,
-  .daily-table thead,
-  .daily-table tbody,
-  .daily-table tr,
-  .daily-table th,
-  .daily-table td {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-  .daily-table thead { display: table-header-group; }
-}
+<div class="top"><div><b>Industrial Training Logbook — ShopEase</b></div>
+<div><button onclick="window.print()">Print</button><button class="pdf" onclick="makePDF()">Convert to PDF</button></div></div>
 
-.daily-table,
-.daily-table thead,
-.daily-table tbody,
-.daily-table tr,
-.daily-table th,
-.daily-table td {
-  page-break-inside: avoid !important;
-  break-inside: avoid !important;
-}
-</style>
-</head>
-<body>
+<div class="editor"><b>Student / Training Details</b>
+<div class="grid" style="margin-top:10px">
+<label>Student Name<input id="name" placeholder="Enter name"></label>
+<label>Father's Name<input id="father" placeholder="Enter father's name"></label>
+<label>Branch<input id="branch" placeholder="B.Tech CSE"></label>
+<label>Roll No.<input id="roll" placeholder="Enter roll no."></label>
+<label>Organization<input id="org" value="Advozy Digital Academy"></label>
+<label>Training Duration<input id="duration" value="Six Weeks"></label>
+<label>Training Period<input id="period" value="29 June 2026 to 8 August 2026"></label>
+<label>Supervisor<input id="supervisor" value="Jatinder Garg"></label>
+</div></div>
 
-<div class="app">
-  <div class="toolbar">
-    <div>
-      <h2>Industrial Training Daily Diary</h2>
-      <p>Fill student details and generate a professional PDF.</p>
-    </div>
-    <div class="actions">
-      <button class="print-btn" onclick="window.print()">Print</button>
-      <button class="pdf-btn" onclick="generatePDF()">Convert to PDF</button>
-    </div>
-  </div>
+<div class="book" id="book">
 
-  <div class="form-panel">
-    <h3>Student / Training Details</h3>
-    <div class="grid">
-      <div>
-        <label>Student Name</label>
-        <input id="studentName" placeholder="Enter your full name">
-      </div>
-      <div>
-        <label>Father's Name</label>
-        <input id="fatherName" placeholder="Enter father's name">
-      </div>
-      <div>
-        <label>Branch</label>
-        <input id="branch" placeholder="e.g. B.Tech CSE">
-      </div>
-      <div>
-        <label>Organization Name</label>
-        <input id="organization" value="Advozy Digital Academy">
-      </div>
-      <div>
-        <label>Training Duration</label>
-        <input id="duration" value="Six Weeks">
-      </div>
-      <div>
-        <label>Training Area</label>
-        <input id="trainingArea" value="Python / Django Web Development">
-      </div>
-      <div>
-        <label>Training Period</label>
-        <input id="period" value="29 June 2026 to 8 August 2026">
-      </div>
-      <div>
-        <label>Supervisor</label>
-        <input id="supervisor" value="Jatinder Garg">
-      </div>
-    </div>
-  </div>
+<section class="page cover">
+<div style="font-size:27px;font-weight:bold">BACHELOR OF TECHNOLOGY (B.Tech)</div>
+<div style="font-size:22px;margin:12px 0 40px">LOGBOOK<br>OF<br><b>INDUSTRIAL TRAINING</b></div>
+<div style="font-size:17px;font-weight:bold">ShopEase – A Django-Based E-Commerce Web Application</div>
+<table class="info" style="width:82%;margin:35px auto">
+<tr><td>Submitted By</td><td id="vname">________________</td></tr>
+<tr><td>Father's Name</td><td id="vfather">________________</td></tr>
+<tr><td>Roll No.</td><td id="vroll">________________</td></tr>
+<tr><td>Branch</td><td id="vbranch">________________</td></tr>
+<tr><td>Organization</td><td id="vorg">Advozy Digital Academy</td></tr>
+<tr><td>Training Duration</td><td id="vduration">Six Weeks</td></tr>
+<tr><td>Training Period</td><td id="vperiod">29 June 2026 to 8 August 2026</td></tr>
+</table><div class="footer">Industrial Training Logbook</div></section>
 
-  <div id="pdfContent" class="paper">
-    <div class="cover">
-      <h1>DAILY INTERNSHIP / INDUSTRIAL TRAINING DIARY</h1>
-      <h2 id="displayOrganization">Advozy Digital Academy</h2>
+<section class="page"><h1>CERTIFICATE</h1>
+<p style="margin-top:35px">This is to certify that <b id="cname">________________</b>, Roll No. <b id="croll">________________</b>,
+has successfully completed <b id="cduration">Six Weeks</b> of practical Industrial Training in
+<b>Python / Django Web Development</b> at <b id="corg">Advozy Digital Academy</b>.
+The training involved practical development work on the <b>ShopEase – A Django-Based E-Commerce Web Application</b>.</p>
+<p>The training covered Django project setup, MVT architecture, database models and ORM, authentication,
+product catalogue, shopping cart, checkout, order processing, frontend styling, validation, security,
+testing, debugging and documentation.</p>
+<table class="sig" style="margin-top:100px"><tr><td>Training Supervisor<br><span id="csup">Jatinder Garg</span></td><td>Institute Coordinator</td></tr></table>
+<div class="footer">Certificate</div></section>
 
-      <div class="project">
-        Project: ShopEase – A Django-Based E-Commerce Web Application
-      </div>
+<section class="page"><h1>DECLARATION</h1>
+<p style="margin-top:35px">I hereby declare that this Log Book represents the work and learning activities completed by me during
+my Industrial Training. The record has been prepared for academic/internship submission and reflects my practical
+learning in Python and Django Web Development through the ShopEase project.</p>
+<table class="info" style="margin-top:65px"><tr><td>Student Name</td><td id="dname">________________</td></tr>
+<tr><td>Father's Name</td><td id="dfather">________________</td></tr><tr><td>Branch</td><td id="dbranch">________________</td></tr>
+<tr><td>Organization</td><td id="dorg">Advozy Digital Academy</td></tr></table>
+<p style="margin-top:70px;text-align:right">Student Signature: ____________________</p><div class="footer">Declaration</div></section>
 
-      <table class="student-info">
-        <tr><td>Student Name</td><td id="dName">________________________</td></tr>
-        <tr><td>Father's Name</td><td id="dFather">________________________</td></tr>
-        <tr><td>Branch</td><td id="dBranch">________________________</td></tr>
-        <tr><td>Organization</td><td id="dOrg">Advozy Digital Academy</td></tr>
-        <tr><td>Training Duration</td><td id="dDuration">Six Weeks</td></tr>
-        <tr><td>Training Period</td><td id="dPeriod">29 June 2026 to 8 August 2026</td></tr>
-        <tr><td>Training Area</td><td id="dArea">Python / Django Web Development</td></tr>
-        <tr><td>Supervisor</td><td id="dSupervisor">Jatinder Garg</td></tr>
-      </table>
-    </div>
+<section class="page"><h1>ACKNOWLEDGEMENT</h1>
+<p style="margin-top:35px">I sincerely thank my college/institute, training organization, supervisor, trainers and teachers for providing
+guidance and support during my Industrial Training. The practical exercises and project work helped me strengthen
+my understanding of Python and Django Web Development.</p>
+<p>I am grateful for the opportunity to work on the ShopEase Django-based e-commerce application and apply concepts
+of databases, authentication, products, shopping cart, checkout, orders, responsive design, validation, testing and debugging.</p>
+<p style="margin-top:80px;text-align:right">Student Signature: ____________________</p><div class="footer">Acknowledgement</div></section>
 
-    <div class="section-title">DAILY TRAINING RECORD</div>
-    <table class="daily-table">
-      <thead>
-        <tr>
-          <th class="day-col">Day</th>
-          <th class="date-col">Date</th>
-          <th class="topic-col">Topic / Activity</th>
-          <th class="work-col">Work / Remarks</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="day-col">DAY 1</td><td class="date-col">29 June 2026</td><td class="topic-col">Introduction to Industrial Training and Project Planning</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 2</td><td class="date-col">30 June 2026</td><td class="topic-col">Understanding Web Development and Project Requirements</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 3</td><td class="date-col">1 July 2026</td><td class="topic-col">Python and Django Environment Setup</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 4</td><td class="date-col">2 July 2026</td><td class="topic-col">Virtual Environment Configuration</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 5</td><td class="date-col">3 July 2026</td><td class="topic-col">Django Project Initialization</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 6</td><td class="date-col">4 July 2026</td><td class="topic-col">Django MVT Architecture</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 7</td><td class="date-col">6 July 2026</td><td class="topic-col">Application Structure and URL Routing</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 8</td><td class="date-col">7 July 2026</td><td class="topic-col">Database Models Design</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 9</td><td class="date-col">8 July 2026</td><td class="topic-col">Django Models and ORM</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 10</td><td class="date-col">9 July 2026</td><td class="topic-col">Database Migration and Data Management</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 11</td><td class="date-col">10 July 2026</td><td class="topic-col">Admin Panel Development</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 12</td><td class="date-col">11 July 2026</td><td class="topic-col">Views - Function-Based and Class-Based</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 13</td><td class="date-col">12 July 2026</td><td class="topic-col">Base Templates and Static Files</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 14</td><td class="date-col">14 July 2026</td><td class="topic-col">Home Page and Navigation</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 15</td><td class="date-col">15 July 2026</td><td class="topic-col">Product Catalogue Module</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 16</td><td class="date-col">16 July 2026</td><td class="topic-col">Product Detail Module</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 17</td><td class="date-col">17 July 2026</td><td class="topic-col">Search, Filtering and Sorting</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 18</td><td class="date-col">18 July 2026</td><td class="topic-col">User Registration</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 19</td><td class="date-col">20 July 2026</td><td class="topic-col">Login, Logout and Authentication</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 20</td><td class="date-col">21 July 2026</td><td class="topic-col">Customer Profile and User Data</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 21</td><td class="date-col">22 July 2026</td><td class="topic-col">Shopping Cart Module</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 22</td><td class="date-col">23 July 2026</td><td class="topic-col">Cart Update and Remove Operations</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 23</td><td class="date-col">24 July 2026</td><td class="topic-col">AJAX and JSON Cart Interaction</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 24</td><td class="date-col">25 July 2026</td><td class="topic-col">Guest Cart Functionality</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 25</td><td class="date-col">27 July 2026</td><td class="topic-col">Guest Checkout and Order Flow</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 26</td><td class="date-col">28 July 2026</td><td class="topic-col">Checkout Module</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 27</td><td class="date-col">29 July 2026</td><td class="topic-col">Order and OrderItem Processing</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 28</td><td class="date-col">30 July 2026</td><td class="topic-col">Shipping Address Module</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 29</td><td class="date-col">31 July 2026</td><td class="topic-col">Order Processing Validation</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 30</td><td class="date-col">1 July 2026</td><td class="topic-col">Frontend Styling and Responsive Interface</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 31</td><td class="date-col">3 August 2026</td><td class="topic-col">Form Validation and Error Handling</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 32</td><td class="date-col">4 August 2026</td><td class="topic-col">Security Review</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 33</td><td class="date-col">5 August 2026</td><td class="topic-col">Debugging and Issue Resolution</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 34</td><td class="date-col">6 August 2026</td><td class="topic-col">Dependency Verification with pip freeze</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 35</td><td class="date-col">7 August 2026</td><td class="topic-col">Testing and Documentation</td><td class="work-col"><div class="work-space"></div></td></tr>
-        <tr><td class="day-col">DAY 36</td><td class="date-col">8 August 2026</td><td class="topic-col">Project Review and Final Improvements</td><td class="work-col"><div class="work-space"></div></td></tr>
-      </tbody>
-    </table>
+<section class="page"><h1>TABLE OF CONTENTS</h1>
+<table style="margin-top:30px"><tr><th>No.</th><th>Contents</th></tr>
+<tr><td>1</td><td>Introduction</td></tr><tr><td>2</td><td>Training Objectives</td></tr>
+<tr><td>3</td><td>Technologies Used</td></tr><tr><td>4</td><td>36 Days Daily Training Log</td></tr>
+<tr><td>5</td><td>Weekly Summary</td></tr><tr><td>6</td><td>Final Project</td></tr>
+<tr><td>7</td><td>Skills Acquired</td></tr><tr><td>8</td><td>Challenges &amp; Solutions</td></tr>
+<tr><td>9</td><td>Conclusion</td></tr><tr><td>10</td><td>Evaluation &amp; Signatures</td></tr></table>
+<div class="footer">Table of Contents</div></section>
 
-    <div class="signature">
-      <div>Student Signature</div>
-      <div>Supervisor Signature</div>
-    </div>
+<section class="page"><h2>1. INTRODUCTION</h2>
+<p>This Industrial Training was designed to provide practical knowledge of Python and Django Web Development.
+The training progressed from environment setup and Django fundamentals to database-driven e-commerce features,
+authentication, cart and checkout workflows, frontend styling, security, testing and final project review.</p>
+<h2>2. TRAINING OBJECTIVES</h2>
+<p>• Understand Python and Django web development fundamentals.<br>• Configure a Django development environment.<br>
+• Understand MVT architecture, URLs, views, templates and models.<br>• Work with databases using Django ORM and migrations.<br>
+• Develop authentication, product, cart, checkout and order modules.<br>• Implement validation, responsive styling, debugging and testing.<br>
+• Complete and document a practical Django e-commerce application.</p>
+<h2>3. TECHNOLOGIES USED</h2>
+<table><tr><th>Technology / Tool</th><th>Use</th></tr>
+<tr><td>Python</td><td>Backend programming</td></tr><tr><td>Django</td><td>Web framework and MVT architecture</td></tr>
+<tr><td>HTML / CSS / Bootstrap</td><td>Frontend structure, styling and responsive interface</td></tr>
+<tr><td>JavaScript / AJAX / JSON</td><td>Interactive cart operations and client-side interaction</td></tr>
+<tr><td>Django ORM / Database</td><td>Models, queries, migrations and data management</td></tr>
+<tr><td>Visual Studio Code</td><td>Code editing and development</td></tr><tr><td>pip / pip freeze</td><td>Dependency management</td></tr></table>
+<div class="footer">Introduction, Objectives &amp; Technologies</div></section>
 
-    <div class="footer">
-      Daily Internship / Industrial Training Diary • ShopEase Django E-Commerce Project
-    </div>
-  </div>
+<section class="page"><h2>4. 36 DAYS DAILY TRAINING LOG</h2>
+<table class="daily"><thead><tr><th>Day</th><th>Date</th><th>Topic / Activity</th><th>Activities / Work Done</th><th>Learning / Outcome</th></tr></thead>
+<tbody><tr><td>1</td><td>29 June 2026</td><td>Introduction to Industrial Training and Project Planning</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>2</td><td>30 June 2026</td><td>Understanding Web Development and Project Requirements</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>3</td><td>1 July 2026</td><td>Python and Django Environment Setup</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>4</td><td>2 July 2026</td><td>Virtual Environment Configuration</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>5</td><td>3 July 2026</td><td>Django Project Initialization</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>6</td><td>4 July 2026</td><td>Django MVT Architecture</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>7</td><td>6 July 2026</td><td>Application Structure and URL Routing</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>8</td><td>7 July 2026</td><td>Database Models Design</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>9</td><td>8 July 2026</td><td>Django Models and ORM</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>10</td><td>9 July 2026</td><td>Database Migration and Data Management</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>11</td><td>10 July 2026</td><td>Admin Panel Development</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>12</td><td>11 July 2026</td><td>Base Templates and Static Files</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>13</td><td>13 July 2026</td><td>Home Page and Navigation</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>14</td><td>14 July 2026</td><td>Product Catalogue Module</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>15</td><td>15 July 2026</td><td>Product Detail Module</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>16</td><td>16 July 2026</td><td>Search, Filtering and Sorting</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>17</td><td>17 July 2026</td><td>User Registration</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>18</td><td>18 July 2026</td><td>Login, Logout and Authentication</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>19</td><td>20 July 2026</td><td>Customer Profile and User Data</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>20</td><td>21 July 2026</td><td>Shopping Cart Module</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>21</td><td>22 July 2026</td><td>Cart Update and Remove Operations</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>22</td><td>23 July 2026</td><td>AJAX and JSON Cart Interaction</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>23</td><td>24 July 2026</td><td>Guest Cart Functionality</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>24</td><td>25 July 2026</td><td>Guest Checkout and Order Flow</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>25</td><td>27 July 2026</td><td>Checkout Module</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>26</td><td>28 July 2026</td><td>Order and OrderItem Processing</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>27</td><td>29 July 2026</td><td>Shipping Address Module</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>28</td><td>30 July 2026</td><td>Order Processing Validation</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>29</td><td>31 July 2026</td><td>Frontend Styling and Responsive Interface</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>30</td><td>1 August 2026</td><td>Form Validation and Error Handling</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>31</td><td>3 August 2026</td><td>Security Review</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>32</td><td>4 August 2026</td><td>Debugging and Issue Resolution</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>33</td><td>5 August 2026</td><td>Dependency Verification with pip freeze</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>34</td><td>6 August 2026</td><td>Testing and Documentation</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>35</td><td>7 August 2026</td><td>Project Review and Final Improvements</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr>
+<tr><td>36</td><td>8 August 2026</td><td>Training Completion and Final Presentation Preparation</td><td>Practical work and implementation related to the topic.</td><td>Concepts understood and applied during training.</td></tr></tbody></table><div class="footer">Daily Training Log</div></section>
+
+<section class="page"><h2>5. WEEKLY SUMMARY</h2>
+<table><tr><th>Week</th><th>Focus</th><th>Summary</th></tr><tr><td>Week 1</td><td>Python & Django Fundamentals</td><td>Training introduction, project planning, environment setup, virtual environment, Django initialization and MVT architecture.</td></tr><tr><td>Week 2</td><td>Django Application & Database</td><td>Application structure, URL routing, database models, ORM, migrations, admin panel, templates and static files.</td></tr><tr><td>Week 3</td><td>Product & Authentication</td><td>Home page, navigation, product catalogue, product details, search/filtering, registration, login/logout and customer profile.</td></tr><tr><td>Week 4</td><td>Cart & Checkout</td><td>Shopping cart, cart operations, AJAX/JSON interaction, guest cart, guest checkout, checkout and order processing.</td></tr><tr><td>Week 5</td><td>Orders & Frontend</td><td>OrderItem processing, shipping address, order validation, responsive styling, form validation and error handling.</td></tr><tr><td>Week 6</td><td>Security, Testing & Final Review</td><td>Security review, debugging, dependency verification, testing, documentation, final improvements and presentation preparation.</td></tr></table>
+<h2>6. FINAL PROJECT</h2>
+<table class="info"><tr><td>Project Title</td><td>ShopEase – A Django-Based E-Commerce Web Application</td></tr>
+<tr><td>Project Type</td><td>Django Web Application / E-Commerce Project</td></tr>
+<tr><td>Technologies</td><td>Python, Django, HTML, CSS, Bootstrap, JavaScript, AJAX/JSON</td></tr></table>
+<p>The ShopEase project covers product browsing, product details, search and filtering, user registration and
+authentication, customer profiles, shopping cart, guest cart, checkout, shipping address and order processing.
+The project was also reviewed for validation, security, responsiveness, testing and documentation.</p>
+<h3>Project Modules</h3><p>• Home Page and Navigation • Product Catalogue and Details • Search, Filtering and Sorting • User Authentication
+• Customer Profile • Shopping Cart and Guest Cart • Checkout and Orders • Validation, Security, Testing and Debugging</p>
+<div class="footer">Weekly Summary &amp; Final Project</div></section>
+
+<section class="page"><h2>7. SKILLS ACQUIRED</h2>
+<p>• Python and Django fundamentals<br>• Django MVT architecture and project structure<br>• Database models, ORM and migrations<br>
+• Authentication and user data management<br>• E-commerce module development<br>• AJAX/JSON interaction<br>• Frontend styling and responsive interface<br>
+• Form validation and error handling<br>• Security review, debugging and testing<br>• Dependency management and documentation</p>
+<h2>8. CHALLENGES &amp; SOLUTIONS</h2>
+<table><tr><th>Challenge</th><th>Solution / Approach</th></tr>
+<tr><td>Environment and dependency setup</td><td>Configured virtual environment and verified dependencies.</td></tr>
+<tr><td>Database and model handling</td><td>Used Django models, ORM and migrations.</td></tr>
+<tr><td>Cart interaction</td><td>Implemented cart operations with AJAX and JSON interaction.</td></tr>
+<tr><td>Validation and errors</td><td>Added form validation and handled application errors.</td></tr>
+<tr><td>Responsive interface</td><td>Used responsive frontend techniques for different screen sizes.</td></tr>
+<tr><td>Debugging and testing</td><td>Tested modules, identified issues and applied fixes.</td></tr></table>
+<h2>9. CONCLUSION</h2><p>The Industrial Training provided practical knowledge of Python and Django Web Development.
+The training progressed from setup and fundamentals to database-driven e-commerce modules, authentication,
+cart and checkout, frontend work, validation, security, testing and documentation. The ShopEase project helped
+apply the concepts in a practical application and improved technical and project development skills.</p>
+<div class="footer">Skills, Challenges &amp; Conclusion</div></section>
+
+<section class="page"><h2>10. EVALUATION &amp; SIGNATURES</h2>
+<table><tr><th>Evaluation Criteria</th><th>Grade</th><th>Remarks</th></tr>
+<tr><td>Attendance &amp; Discipline</td><td class="center">A</td><td>Very Good</td></tr>
+<tr><td>Python / Django Knowledge</td><td class="center">A</td><td>Very Good</td></tr>
+<tr><td>Database / ORM Knowledge</td><td class="center">A</td><td>Very Good</td></tr>
+<tr><td>Practical Project</td><td class="center">A</td><td>Very Good</td></tr>
+<tr><td>Testing &amp; Debugging</td><td class="center">A</td><td>Very Good</td></tr>
+<tr><td>Overall Performance</td><td class="center">A</td><td>Very Good</td></tr></table>
+<table class="sig" style="margin-top:100px"><tr><td>Student Signature</td><td>Training Supervisor<br><span id="esup">Jatinder Garg</span></td><td>Institute Coordinator</td></tr></table>
+<div class="footer">Evaluation &amp; Signatures</div></section>
 </div>
 
 <script>
-const fields = {
-  studentName: "dName",
-  fatherName: "dFather",
-  branch: "dBranch",
-  organization: "dOrg",
-  duration: "dDuration",
-  period: "dPeriod",
-  trainingArea: "dArea",
-  supervisor: "dSupervisor"
+const links={
+name:["vname","cname","dname"],father:["vfather","dfather"],branch:["vbranch","dbranch"],
+roll:["vroll","croll"],org:["vorg","corg","dorg"],duration:["vduration","cduration"],
+period:["vperiod"],supervisor:["csup","esup"]
 };
-
-Object.entries(fields).forEach(([inputId, outputId]) => {
-  const input = document.getElementById(inputId);
-  const output = document.getElementById(outputId);
-  input.addEventListener("input", () => {
-    output.textContent = input.value.trim() || "________________________";
-    if (inputId === "organization") {
-      document.getElementById("displayOrganization").textContent =
-        input.value.trim() || "Organization Name";
-    }
-  });
-});
-
-function generatePDF() {
-  const name = document.getElementById("studentName").value.trim() || "Student";
-  const element = document.getElementById("pdfContent");
-  const options = {
-    margin: [8, 8, 8, 8],
-    filename: `Industrial_Training_Diary_${name.replace(/\s+/g, "_")}.pdf`,
-    image: { type: "jpeg", quality: 0.98 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-      scrollX: 0,
-      scrollY: 0
-    },
-    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-    pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-  };
-  html2pdf().set(options).from(element).save();
+for(const [inp,ids] of Object.entries(links)){
+ const e=document.getElementById(inp);
+ e.addEventListener("input",()=>ids.forEach(id=>document.getElementById(id).textContent=e.value||"________________"));
 }
-</script>
-
-</body>
-</html>
+function makePDF(){
+ const n=document.getElementById("name").value.trim()||"Student";
+ html2pdf().set({
+  margin:0,filename:"Industrial_Training_Logbook_"+n.replace(/\s+/g,"_")+".pdf",
+  image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true},
+  jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}
+ }).from(document.getElementById("book")).save();
+}
+</script></body></html>
